@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>2ГИС → Отзывы (tab/reviews)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="badge">📍 2ГИС Конвертер</div>
+      <h1>Ссылка сразу на отзывы</h1>
+      <p class="sub">
+        Вставь скопированный текст из 2ГИС (вместе с адресом и координатами) — адрес уберётся, а ссылка сразу откроет вкладку <code>/tab/reviews</code>.
+      </p>
+
+      <label class="label" for="input-text">Вставь текст или ссылку из 2ГИС:</label>
+      <textarea
+        id="input-text"
+        rows="4"
+        placeholder="Например:&#10;Улица Матросова, 11&#10;https://2gis.kg/bishkek/geo/15763234351159113/74.619511,42.854824"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+      ></textarea>
+
+      <div class="btn-row">
+        <button id="paste-btn" class="btn secondary" type="button">📋 Вставить</button>
+        <button id="clear-btn" class="btn ghost" type="button">✕ Очистить</button>
+      </div>
+
+      <div id="result-box" class="result-box hidden">
+        <div class="result-head">
+          <span class="label">Готовая ссылка на отзывы:</span>
+          <span id="count-badge" class="count-badge hidden"></span>
+        </div>
+        <div id="result-list" class="result-list"></div>
+
+        <div class="btn-row">
+          <button id="copy-btn" class="btn primary" type="button">📄 Скопировать</button>
+          <a id="open-btn" class="btn success" href="#" target="_blank" rel="noopener noreferrer">🔗 Открыть отзывы</a>
+        </div>
+        <div id="status-msg" class="status-msg" aria-live="polite"></div>
+      </div>
+
+      <div id="empty-hint" class="empty-hint">
+        Поддерживаются ссылки <code>2gis.kg</code>, <code>2gis.kz</code>, <code>2gis.ru</code> (<code>/geo/...</code>, <code>/firm/...</code> и др.). Можно вставлять даже несколько ссылок сразу.
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
